@@ -88,7 +88,8 @@ describe("App shared schedule integration", () => {
               title: "과학 탐구 보고서",
               subject: "과학",
               description: "자료를 정리해 제출",
-              due_date: "2026-07-30",
+              start_date: "2026-07-22",
+              due_date: "2026-08-14",
               target: "personal",
             },
           ],
@@ -103,6 +104,8 @@ describe("App shared schedule integration", () => {
       await screen.findByRole("heading", { name: "분석 일정 확인" }),
     ).toBeInTheDocument();
     expect(screen.getByDisplayValue("과학 탐구 보고서")).toBeInTheDocument();
+    expect(screen.getByLabelText("시작일")).toHaveValue("2026-07-22");
+    expect(screen.getByLabelText("종료일")).toHaveValue("2026-08-14");
   });
 
   afterEach(() => {

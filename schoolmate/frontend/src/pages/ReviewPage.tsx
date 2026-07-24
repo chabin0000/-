@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { classMapTransferApi } from '../api/classMapTransfers';
+import {
+  buildClassMapTransferItem,
+  classMapTransferApi,
+} from '../api/classMapTransfers';
 import { documentApi } from '../api/documents';
 import { AnalysisSteps } from '../components/AnalysisSteps';
 import { ErrorMessage } from '../components/ErrorMessage';
@@ -83,6 +86,9 @@ export function ReviewPage() {
       if (!targets[index]) continue;
       if (!events[index].title.trim()) return `일정 ${index + 1}의 제목을 입력해 주세요.`;
       if (!events[index].start_date) return `일정 ${index + 1}의 날짜를 확인해 주세요.`;
+      if (events[index].end_date && events[index].end_date! < events[index].start_date!) {
+        return `일정 ${index + 1}의 종료 날짜는 시작 날짜보다 빠를 수 없습니다.`;
+      }
     }
     return '';
   }
@@ -97,18 +103,7 @@ export function ReviewPage() {
     const items = events.flatMap((event, index) => {
       const target = targets[index];
       if (!target || !event.start_date) return [];
-      const details = [
-        event.description,
-        event.student_action,
-        event.materials ? `준비물: ${event.materials}` : null,
-      ].filter(Boolean).join('\n');
-      return [{
-        title: event.title.trim(),
-        subject: event.subject?.trim() ?? '',
-        description: details,
-        due_date: event.start_date,
-        target,
-      }];
+      return [buildClassMapTransferItem(event, target)];
     });
 
     setBusy(true);

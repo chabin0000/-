@@ -24,3 +24,12 @@ test("build contains every required API route", async () => {
   ]);
   assert.ok(true);
 });
+
+test("transfer validation preserves a period start and end date", () => {
+  return readFile(new URL("../lib/transfers.ts", import.meta.url), "utf8")
+    .then((source) => {
+      assert.match(source, /start_date:\s*string\s*\|\s*null/);
+      assert.match(source, /startDate\s*>\s*dueDate/);
+      assert.match(source, /start_date:\s*startDate/);
+    });
+});

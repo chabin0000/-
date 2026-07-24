@@ -6,6 +6,7 @@ export type SchoolMateTransferItem = {
   title: string;
   subject: string;
   description: string;
+  start_date: string | null;
   due_date: string;
   target: "personal" | "proposal";
 };

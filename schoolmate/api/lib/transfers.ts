@@ -8,6 +8,7 @@ export interface TransferItem {
   title: string;
   subject: string;
   description: string;
+  start_date: string | null;
   due_date: string;
   target: "personal" | "proposal";
 }
@@ -21,11 +22,25 @@ export function validateItems(value: unknown): TransferItem[] | null {
     const title = typeof item.title === "string" ? item.title.trim() : "";
     const subject = typeof item.subject === "string" ? item.subject.trim() : "";
     const description = typeof item.description === "string" ? item.description.trim() : "";
+    const startDate = item.start_date == null
+      ? null
+      : typeof item.start_date === "string"
+        ? item.start_date
+        : "";
     const dueDate = typeof item.due_date === "string" ? item.due_date : "";
     if (!title || title.length > 80 || subject.length > 40 || description.length > 1000) return null;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) return null;
+    if (startDate !== null && !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) return null;
+    if (startDate !== null && startDate > dueDate) return null;
     if (item.target !== "personal" && item.target !== "proposal") return null;
-    result.push({ title, subject, description, due_date: dueDate, target: item.target });
+    result.push({
+      title,
+      subject,
+      description,
+      start_date: startDate,
+      due_date: dueDate,
+      target: item.target,
+    });
   }
   return result;
 }

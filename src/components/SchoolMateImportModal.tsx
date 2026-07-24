@@ -27,7 +27,11 @@ export default function SchoolMateImportModal({
   ) => Promise<void>;
 }) {
   const [items, setItems] = useState<ImportDraft[]>(() =>
-    transfer.items.map((item) => ({ ...item, type: "etc" })),
+    transfer.items.map((item) => ({
+      ...item,
+      start_date: item.start_date ?? null,
+      type: "etc",
+    })),
   );
   const [nickname, setNickname] = useState("");
   const [busy, setBusy] = useState(false);
@@ -50,6 +54,14 @@ export default function SchoolMateImportModal({
       setError("모든 일정의 제목과 날짜를 확인해 주세요.");
       return;
     }
+    if (
+      items.some(
+        (item) => item.start_date && item.start_date > item.due_date,
+      )
+    ) {
+      setError("시작일은 종료일보다 늦을 수 없습니다.");
+      return;
+    }
     if (needsNickname && !nickname.trim()) {
       setError("반 일정 제안에 사용할 별명을 입력해 주세요.");
       return;
@@ -60,6 +72,7 @@ export default function SchoolMateImportModal({
       subject: item.subject.trim(),
       description: item.description.trim(),
       type: item.type,
+      startDate: item.start_date ?? "",
       dueDate: item.due_date,
     }));
     const personal = drafts.filter((_, index) => items[index].target === "personal");
@@ -105,7 +118,10 @@ export default function SchoolMateImportModal({
               <label className="field-label">제목<input value={item.title} maxLength={80} onChange={(event) => update(index, "title", event.target.value)} /></label>
               <label className="field-label">과목<input value={item.subject} maxLength={40} onChange={(event) => update(index, "subject", event.target.value)} /></label>
               <label className="field-label">유형<select value={item.type} onChange={(event) => update(index, "type", event.target.value)}>{SCHEDULE_TYPES.map((type) => <option key={type} value={type}>{scheduleTypeLabels[type]}</option>)}</select></label>
-              <label className="field-label">마감일<input type="date" value={item.due_date} onChange={(event) => update(index, "due_date", event.target.value)} /></label>
+              <div className="date-range-fields import-wide">
+                <label className="field-label">시작일<input type="date" value={item.start_date ?? ""} max={item.due_date || undefined} onChange={(event) => update(index, "start_date", event.target.value)} /></label>
+                <label className="field-label">종료일<input type="date" value={item.due_date} min={item.start_date ?? undefined} onChange={(event) => update(index, "due_date", event.target.value)} /></label>
+              </div>
               <label className="field-label import-wide">상세 내용<textarea rows={3} value={item.description} maxLength={1000} onChange={(event) => update(index, "description", event.target.value)} /></label>
             </article>
           ))}

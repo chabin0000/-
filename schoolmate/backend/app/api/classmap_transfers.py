@@ -28,6 +28,10 @@ class TransferItem(BaseModel):
     title: str = Field(min_length=1, max_length=80)
     subject: str = Field(default="", max_length=40)
     description: str = Field(default="", max_length=1000)
+    start_date: str | None = Field(
+        default=None,
+        pattern=r"^\d{4}-\d{2}-\d{2}$",
+    )
     due_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     target: Literal["personal", "proposal"]
 
