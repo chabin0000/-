@@ -27,6 +27,10 @@ describe("SchoolMateImportModal", () => {
       />,
     );
 
+    expect(screen.getByText("1학년 1반")).toBeInTheDocument();
+    expect(screen.getByText("검토 일정 1개")).toBeInTheDocument();
+    expect(screen.getByText("01")).toBeInTheDocument();
+    expect(screen.getByText("내 일정")).toHaveClass("import-target-badge");
     expect(screen.getByLabelText("시작일")).toHaveValue("2026-07-22");
     expect(screen.getByLabelText("종료일")).toHaveValue("2026-08-14");
     fireEvent.click(screen.getByRole("button", { name: "확인하고 등록" }));
