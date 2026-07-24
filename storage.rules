@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function isSuperAdmin() { return signedIn() && request.auth.token.firebase.sign_in_provider == "google.com" && request.auth.token.email_verified == true && request.auth.token.email == "chabin0960@gmail.com"; }
+    function analysis(analysisId) { return firestore.get(/databases/(default)/documents/imageAnalyses/$(analysisId)); }
+    function isClassAdminFor(data) { return signedIn() && request.auth.token.firebase.sign_in_provider == "google.com" && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)) && firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.active == true && firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.role == "class_admin" && firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.classIds.hasAny(data.adminClassIds); }
+    function imageUpload() { return request.resource.size > 0 && request.resource.size <= 10 * 1024 * 1024 && request.resource.contentType in ["image/jpeg", "image/png"]; }
+    match /analysis-uploads/{uid}/{analysisId}/{fileName} {
+      allow create: if signedIn() && request.auth.uid == uid && imageUpload();
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow update: if false;
+    }
+    match /analysis-records/{analysisId}/{fileName} {
+      allow read: if signedIn() && (analysis(analysisId).data.ownerUid == request.auth.uid || isSuperAdmin() || isClassAdminFor(analysis(analysisId).data));
+      allow write: if false;
+    }
+  }
+}

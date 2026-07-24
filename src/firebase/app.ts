@@ -13,6 +13,8 @@ import {
   getFirestore,
   type Firestore,
 } from "firebase/firestore";
+import { connectFunctionsEmulator, getFunctions, type Functions } from "firebase/functions";
+import { connectStorageEmulator, getStorage, type FirebaseStorage } from "firebase/storage";
 
 import { initializeWebAppCheck } from "./appCheck";
 import {
@@ -147,5 +149,39 @@ export function getFirestoreDb(): Firestore | null {
       "FIREBASE_SERVICE_INITIALIZATION_FAILED",
     );
     throw state.firestoreError;
+  }
+}
+
+export function getFirebaseStorage(): FirebaseStorage | null {
+  const currentRuntime = getFirebaseRuntime();
+  if (!currentRuntime) return null;
+  const state = getFirebaseClientState();
+  if (state.storage) return state.storage;
+  if (state.storageError) throw state.storageError;
+  try {
+    const nextStorage = getStorage(currentRuntime.app);
+    if (currentRuntime.config.useEmulators) connectStorageEmulator(nextStorage, "127.0.0.1", 9199);
+    state.storage = nextStorage;
+    return nextStorage;
+  } catch (error) {
+    state.storageError = toFirebaseClientError(error, "FIREBASE_SERVICE_INITIALIZATION_FAILED");
+    throw state.storageError;
+  }
+}
+
+export function getFirebaseFunctions(): Functions | null {
+  const currentRuntime = getFirebaseRuntime();
+  if (!currentRuntime) return null;
+  const state = getFirebaseClientState();
+  if (state.functions) return state.functions;
+  if (state.functionsError) throw state.functionsError;
+  try {
+    const nextFunctions = getFunctions(currentRuntime.app, "asia-northeast3");
+    if (currentRuntime.config.useEmulators) connectFunctionsEmulator(nextFunctions, "127.0.0.1", 5001);
+    state.functions = nextFunctions;
+    return nextFunctions;
+  } catch (error) {
+    state.functionsError = toFirebaseClientError(error, "FIREBASE_SERVICE_INITIALIZATION_FAILED");
+    throw state.functionsError;
   }
 }

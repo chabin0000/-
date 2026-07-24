@@ -21,6 +21,7 @@ import ScheduleList from "./ScheduleList";
 import ScheduleModal from "./ScheduleModal";
 import ScheduleDetails from "./ScheduleDetails";
 import SummaryWidgets from "./SummaryWidgets";
+import ImageScheduleAnalysisModal from "./ImageScheduleAnalysisModal";
 
 type ClassDashboardProps = {
   selectedClass: SelectedClass;
@@ -51,6 +52,7 @@ export default function ClassDashboard({
   const [selectedItemKey, setSelectedItemKey] = useState<string | null>(null);
   const [detailsItem, setDetailsItem] = useState<CalendarItem | null>(null);
   const [proposalOpen, setProposalOpen] = useState(false);
+  const [imageAnalysisOpen, setImageAnalysisOpen] = useState(false);
 
   const calendarItems = useMemo(
     () =>
@@ -240,6 +242,7 @@ export default function ClassDashboard({
       <AddScheduleMenu
         onAddPersonal={() => openCreateModal()}
         onProposeClass={() => setProposalOpen(true)}
+        onAnalyzeImage={() => setImageAnalysisOpen(true)}
       />
 
       {modalState && (
@@ -274,6 +277,13 @@ export default function ClassDashboard({
             const submitBatch = await loadDefaultProposalBatchSubmitter();
             return submitBatch(classId, drafts);
           }}
+        />
+      )}
+      {imageAnalysisOpen && (
+        <ImageScheduleAnalysisModal
+          classId={`grade-${selectedClass.grade as 1 | 2 | 3}-class-${selectedClass.classNo}` as ClassId}
+          onCancel={() => setImageAnalysisOpen(false)}
+          onAddPersonal={addPersonalSchedule}
         />
       )}
     </section>

@@ -72,7 +72,7 @@ service cloud.firestore {
       return hasExactKeys(data, [
         "batchId", "ownerUid", "classId", "nickname", "title", "subject", "description",
         "type", "dueDate", "status", "createdAt", "reviewedAt", "reviewedBy",
-        "rejectionReason", "publishedEventId"
+        "rejectionReason", "publishedEventId", "sourceAnalysisId"
       ])
         && isNonBlank(data.batchId, 150)
         && isNonBlank(data.ownerUid, 150)
@@ -83,7 +83,7 @@ service cloud.firestore {
         && isText(data.description, 1000)
         && isScheduleType(data.type)
         && isDate(data.dueDate)
-        && data.status == "pending"
+        && data.status == "pending" && data.sourceAnalysisId == null
         && data.createdAt == request.time
         && data.reviewedAt == null && data.reviewedBy == null
         && data.rejectionReason == null && data.publishedEventId == null;
@@ -192,6 +192,15 @@ service cloud.firestore {
             && getAfter(opinionPath(resource.data.classId, resource.data.eventId, request.resource.data.publishedOpinionId)).data.sourceProposalId == proposalId));
     }
 
+    function canViewImageAnalysis(data) {
+      return (isAnonymousStudent() && data.ownerUid == request.auth.uid)
+        || isSuperAdmin()
+        || (isGoogleUser() && exists(adminPath())
+          && get(adminPath()).data.active == true
+          && get(adminPath()).data.role == "class_admin"
+          && get(adminPath()).data.classIds.hasAny(data.adminClassIds));
+    }
+
     match /classes/{classId} {
       allow read: if true;
       allow create, update: if isSuperAdmin();
@@ -249,6 +258,17 @@ service cloud.firestore {
           || canModerate(resource.data.classId));
       allow update: if validOpinionReview(proposalId);
       allow delete: if false;
+    }
+
+    match /imageAnalyses/{analysisId} {
+      allow get: if canViewImageAnalysis(resource.data);
+      allow list: if boundedList() && request.query.limit <= 20
+        && canViewImageAnalysis(resource.data);
+      allow create, update, delete: if false;
+    }
+
+    match /imageAnalysisUsage/{usageId} {
+      allow read, write: if false;
     }
 
     match /admins/{uid} {

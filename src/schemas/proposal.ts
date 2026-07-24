@@ -19,6 +19,7 @@ export interface ScheduleProposal {
   reviewedBy: string | null;
   rejectionReason: string | null;
   publishedEventId: string | null;
+  sourceAnalysisId?: string | null;
 }
 
 const classIdSchema = z.string().regex(/^grade-[123]-class-[1-9]\d*$/);
@@ -64,5 +65,6 @@ export const storedProposalSchema = z
     reviewedBy: z.string().nullable(),
     rejectionReason: z.string().max(1000).nullable(),
     publishedEventId: z.string().nullable(),
+    sourceAnalysisId: z.string().nullable().optional().default(null),
   })
   .strict();

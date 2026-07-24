@@ -43,6 +43,7 @@ export async function loadFirebaseProposalBatchDependencies(
           ownerUid,
           batchId,
           classId,
+          sourceAnalysisId: null,
           createdAt: serverTimestamp(),
         });
       }

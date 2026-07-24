@@ -2,6 +2,8 @@ import type { AppCheck } from "firebase/app-check";
 import type { FirebaseApp } from "firebase/app";
 import type { Auth } from "firebase/auth";
 import type { Firestore } from "firebase/firestore";
+import type { Functions } from "firebase/functions";
+import type { FirebaseStorage } from "firebase/storage";
 
 import type {
   FirebaseClientError,
@@ -33,6 +35,10 @@ export interface FirebaseClientState {
   authError?: FirebaseClientError;
   firestore?: Firestore;
   firestoreError?: FirebaseClientError;
+  storage?: FirebaseStorage;
+  storageError?: FirebaseClientError;
+  functions?: Functions;
+  functionsError?: FirebaseClientError;
   appChecks: WeakMap<FirebaseApp, AppCheckClientState>;
 }
 

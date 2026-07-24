@@ -1,12 +1,13 @@
-import { CalendarPlus, Send } from "lucide-react";
+import { CalendarPlus, ImageUp, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 type AddScheduleMenuProps = {
   onAddPersonal: () => void;
   onProposeClass: () => void;
+  onAnalyzeImage?: () => void;
 };
 
-export default function AddScheduleMenu({ onAddPersonal, onProposeClass }: AddScheduleMenuProps) {
+export default function AddScheduleMenu({ onAddPersonal, onProposeClass, onAnalyzeImage = () => {} }: AddScheduleMenuProps) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -35,6 +36,9 @@ export default function AddScheduleMenu({ onAddPersonal, onProposeClass }: AddSc
           </button>
           <button type="button" role="menuitem" onClick={() => choose(onProposeClass)}>
             <Send size={17} aria-hidden="true" /> 반 일정 제안
+          </button>
+          <button type="button" role="menuitem" onClick={() => choose(onAnalyzeImage)}>
+            <ImageUp size={17} aria-hidden="true" /> 사진으로 일정 분석
           </button>
         </div>
       )}

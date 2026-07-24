@@ -22,12 +22,13 @@ describe("ProposalModal", () => {
     window.localStorage.clear();
   });
 
-  it("shows exactly the two add commands", () => {
+  it("shows personal, class proposal, and photo analysis commands", () => {
     render(<AddScheduleMenu onAddPersonal={vi.fn()} onProposeClass={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "일정 추가 메뉴" }));
     expect(screen.getAllByRole("menuitem").map((item) => item.textContent?.trim())).toEqual([
       "내 일정 추가",
       "반 일정 제안",
+      "사진으로 일정 분석",
     ]);
   });
 

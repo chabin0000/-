@@ -55,6 +55,23 @@ export interface ProposalDraft extends ScheduleDraft {
   nickname: string;
 }
 
+export type ImageAnalysisWarning = {
+  code: "date-uncertain" | "image-quality" | "extraction";
+  message: string;
+};
+
+export interface ExtractedSchedule extends ScheduleDraft {
+  id: string;
+  dateConfidence: "verified" | "missing_or_uncertain";
+  warnings: ImageAnalysisWarning[];
+}
+
+export interface ImageAnalysisResult {
+  analysisId: string;
+  extractedSchedules: ExtractedSchedule[];
+  expiresAt: string;
+}
+
 export type ProposalStatus = "pending" | "approved" | "rejected";
 export type ModerationRole = "super_admin" | "class_admin";
 

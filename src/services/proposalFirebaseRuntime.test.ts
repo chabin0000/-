@@ -100,12 +100,12 @@ describe("proposal Firebase runtime adapter", () => {
     expect(batch.set).toHaveBeenNthCalledWith(1, firstReference, {
       ...draft, ownerUid: "student-1", batchId: "batch-1", classId: "grade-1-class-2",
       status: "pending", reviewedAt: null, reviewedBy: null, rejectionReason: null,
-      publishedEventId: null, createdAt: "server-time",
+      publishedEventId: null, sourceAnalysisId: null, createdAt: "server-time",
     });
     expect(batch.set).toHaveBeenNthCalledWith(2, secondReference, {
       ...draft, title: "Math test", ownerUid: "student-1", batchId: "batch-1", classId: "grade-1-class-2",
       status: "pending", reviewedAt: null, reviewedBy: null, rejectionReason: null,
-      publishedEventId: null, createdAt: "server-time",
+      publishedEventId: null, sourceAnalysisId: null, createdAt: "server-time",
     });
   });
 

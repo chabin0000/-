@@ -10,7 +10,7 @@ ClassMap의 `일정 추가` 메뉴에 `사진으로 일정 분석`을 추가한�
 - `내 일정 추가`: 현재 브라우저 LocalStorage의 개인 일정으로만 저장한다.
 - `반 일정 제안`: 기존 `scheduleProposals` 검토 대기열에 넣는다. 관리자가 승인하기 전에는 반 캘린더에 표시되지 않는다.
 
-사진 분석은 SchoolMate의 FastAPI를 재사용하지 않는다. ClassMap Firebase 프로젝트의 Cloud Functions가 분석과 원본 보관을 담당한다.
+SchoolMate의 기존 사진 분석 기능을 기반으로 한다. SchoolMate의 이미지 검증 기준, Gemini `inline_data` 요청, 프롬프트, 다중 일정 후보·날짜 경고 처리 흐름을 재사용하고, FastAPI 요청 계층만 ClassMap Firebase Cloud Functions로 교체한다.
 
 ## 2. 사용자 흐름
 
