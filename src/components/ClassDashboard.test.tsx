@@ -109,6 +109,28 @@ describe("ClassDashboard personal CRUD and shared permissions", () => {
     expect(screen.getByText(message)).toBeInTheDocument();
   });
 
+  it("opens SchoolMate instead of the internal photo-analysis modal", () => {
+    const onOpenSchoolMate = vi.fn();
+    const props = {
+      selectedClass: { grade: 1, classNo: 2 },
+      sharedEvents: [],
+      onChangeClass: vi.fn(),
+      onOpenSchoolMate,
+    };
+    render(<ClassDashboard {...props} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "일정 추가 메뉴" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "가정통신문 분석" }));
+
+    expect(onOpenSchoolMate).toHaveBeenCalledWith({
+      grade: 1,
+      classNo: 2,
+    });
+    expect(
+      screen.queryByRole("dialog", { name: "사진으로 일정 분석" }),
+    ).not.toBeInTheDocument();
+  });
+
   it("개인 일정 생성·수정·삭제를 LocalStorage에 반영하고 공유 원본은 변경하지 않는다", () => {
     const sharedSnapshot = structuredClone(sharedEvent);
     vi.spyOn(window, "confirm").mockReturnValue(true);

@@ -1,0 +1,3 @@
+# 실제 Tesseract 모드를 사용할 때만 설치하는 선택 의존성입니다.
+-r requirements.txt
+pytesseract==0.3.13

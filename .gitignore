@@ -13,3 +13,9 @@ playwright-report/
 test-results/
 .env.*
 !.env.example
+**/__pycache__/
+**/.pytest_cache/
+**/.test_uploads/
+**/*.tsbuildinfo
+**/*.db
+**/.sites-git/

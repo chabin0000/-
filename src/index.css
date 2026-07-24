@@ -1174,3 +1174,13 @@ button:disabled {
 }
 
 @media (max-width: 768px) { .admin-controls { align-items: flex-start; flex-direction: column; }.moderation-grid { display: block; min-height: 0; }.moderation-queue { min-height: 420px; border-right: 0; }.moderation-details { display: none; }.moderation-details.is-open { position: fixed; inset: 0; z-index: 40; display: block; min-height: 100vh; overflow: auto; }.mobile-back { display: inline-flex; align-items: center; gap: 4px; margin: 12px; border: 0; background: transparent; color: var(--genesis-text-primary); font: inherit; font-weight: 700; } }
+
+.schoolmate-import-modal { width: min(900px, calc(100vw - 28px)); }
+.import-class-label { margin: 0 0 16px; color: var(--genesis-text-secondary); }
+.schoolmate-import-list { display: grid; max-height: 58vh; overflow: auto; gap: 14px; }
+.schoolmate-import-item { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-top: 1px solid var(--genesis-border); padding-top: 14px; }
+.schoolmate-import-item > strong, .schoolmate-import-item .import-wide { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  .schoolmate-import-item { grid-template-columns: 1fr; }
+  .schoolmate-import-item > strong, .schoolmate-import-item .import-wide { grid-column: auto; }
+}

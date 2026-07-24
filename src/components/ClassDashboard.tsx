@@ -1,6 +1,7 @@
 import { RefreshCcw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { SharedScheduleErrorCode } from "../services/sharedScheduleService";
+import type { ConsumedSchoolMateTransfer } from "../services/schoolmateTransferService";
 import type {
   CalendarItem,
   ClassId,
@@ -21,7 +22,7 @@ import ScheduleList from "./ScheduleList";
 import ScheduleModal from "./ScheduleModal";
 import ScheduleDetails from "./ScheduleDetails";
 import SummaryWidgets from "./SummaryWidgets";
-import ImageScheduleAnalysisModal from "./ImageScheduleAnalysisModal";
+import SchoolMateImportModal from "./SchoolMateImportModal";
 
 type ClassDashboardProps = {
   selectedClass: SelectedClass;
@@ -29,6 +30,9 @@ type ClassDashboardProps = {
   sharedScheduleLoading?: boolean;
   sharedScheduleError?: SharedScheduleErrorCode | null;
   onChangeClass: () => void;
+  onOpenSchoolMate?: (selectedClass: SelectedClass) => void;
+  schoolMateTransfer?: ConsumedSchoolMateTransfer | null;
+  onSchoolMateTransferHandled?: () => void;
 };
 
 type ModalState =
@@ -42,6 +46,9 @@ export default function ClassDashboard({
   sharedScheduleLoading = false,
   sharedScheduleError = null,
   onChangeClass,
+  onOpenSchoolMate = () => {},
+  schoolMateTransfer = null,
+  onSchoolMateTransferHandled = () => {},
 }: ClassDashboardProps) {
   const [personalSchedules, setPersonalSchedules] = useState<PersonalSchedule[]>(
     () => getSchedules(),
@@ -52,7 +59,6 @@ export default function ClassDashboard({
   const [selectedItemKey, setSelectedItemKey] = useState<string | null>(null);
   const [detailsItem, setDetailsItem] = useState<CalendarItem | null>(null);
   const [proposalOpen, setProposalOpen] = useState(false);
-  const [imageAnalysisOpen, setImageAnalysisOpen] = useState(false);
 
   const calendarItems = useMemo(
     () =>
@@ -132,6 +138,21 @@ export default function ClassDashboard({
     setPersonalSchedules(nextSchedules);
     saveSchedules(nextSchedules);
     closeScheduleModal();
+  }
+
+  function addPersonalSchedules(drafts: ScheduleDraft[]): void {
+    const createdAt = new Date().toISOString();
+    const additions: PersonalSchedule[] = drafts.map((draft) => ({
+      ...draft,
+      source: "personal",
+      id: createScheduleId(),
+      grade: selectedClass.grade,
+      classNo: selectedClass.classNo,
+      createdAt,
+    }));
+    const nextSchedules = [...personalSchedules, ...additions];
+    setPersonalSchedules(nextSchedules);
+    saveSchedules(nextSchedules);
   }
 
   function updatePersonalSchedule(id: string, draft: ScheduleDraft): void {
@@ -242,7 +263,7 @@ export default function ClassDashboard({
       <AddScheduleMenu
         onAddPersonal={() => openCreateModal()}
         onProposeClass={() => setProposalOpen(true)}
-        onAnalyzeImage={() => setImageAnalysisOpen(true)}
+        onAnalyzeImage={() => onOpenSchoolMate(selectedClass)}
       />
 
       {modalState && (
@@ -279,11 +300,21 @@ export default function ClassDashboard({
           }}
         />
       )}
-      {imageAnalysisOpen && (
-        <ImageScheduleAnalysisModal
-          classId={`grade-${selectedClass.grade as 1 | 2 | 3}-class-${selectedClass.classNo}` as ClassId}
-          onCancel={() => setImageAnalysisOpen(false)}
-          onAddPersonal={addPersonalSchedule}
+      {schoolMateTransfer && (
+        <SchoolMateImportModal
+          transfer={schoolMateTransfer}
+          onCancel={onSchoolMateTransferHandled}
+          onConfirm={async (personal, proposals) => {
+            if (proposals.length > 0) {
+              const { loadDefaultProposalBatchSubmitter } = await import(
+                "../services/proposalService"
+              );
+              const submitBatch = await loadDefaultProposalBatchSubmitter();
+              await submitBatch(schoolMateTransfer.class_id, proposals);
+            }
+            if (personal.length > 0) addPersonalSchedules(personal);
+            onSchoolMateTransferHandled();
+          }}
         />
       )}
     </section>

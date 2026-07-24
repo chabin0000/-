@@ -2,6 +2,17 @@
   "projects": {
     "default": "suhang-moa-2026"
   },
-  "targets": {},
+  "targets": {
+    "suhang-moa-2026": {
+      "hosting": {
+        "classmap": [
+          "suhang-moa-2026"
+        ],
+        "schoolmate": [
+          "suhang-moa-schoolmate"
+        ]
+      }
+    }
+  },
   "etags": {}
 }
