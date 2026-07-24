@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
   assertFirebaseEnvForCiProduction(env, mode, process.env.CI);
 
   return {
-    base: mode === "e2e" || process.env.VITE_DEPLOY_TARGET === "firebase"
+    base: mode === "e2e" || mode === "firebase" || process.env.VITE_DEPLOY_TARGET === "firebase"
       ? "/"
       : "/Suhang-Moa/",
     build: {

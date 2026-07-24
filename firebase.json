@@ -24,6 +24,9 @@
   },
   "hosting": {
     "public": "dist",
+    "predeploy": [
+      "pnpm build:firebase"
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
