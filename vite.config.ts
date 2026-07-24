@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
       : "/Suhang-Moa/",
     build: {
       rollupOptions: {
-        input: "src/main.tsx",
+        input: "index.html",
         output: {
           assetFileNames: "assets/[name][extname]",
           chunkFileNames: "assets/[name].js",
