@@ -28,6 +28,7 @@ export default function AddScheduleMenu({ onAddPersonal, onProposeClass, onAnaly
     <div className="add-schedule-menu" ref={menuRef}>
       <button type="button" className="floating-add-button" onClick={() => setOpen((current) => !current)} aria-label="일정 추가 메뉴" title="일정 추가">
         <CalendarPlus size={21} aria-hidden="true" />
+        <span>일정 추가</span>
       </button>
       {open && (
         <div className="add-schedule-popover" role="menu" aria-label="일정 추가 메뉴">
@@ -38,7 +39,7 @@ export default function AddScheduleMenu({ onAddPersonal, onProposeClass, onAnaly
             <Send size={17} aria-hidden="true" /> 반 일정 제안
           </button>
           <button type="button" role="menuitem" onClick={() => choose(onAnalyzeImage)}>
-            <ImageUp size={17} aria-hidden="true" /> 사진으로 일정 분석
+            <ImageUp size={17} aria-hidden="true" /> 가정통신문 분석
           </button>
         </div>
       )}

@@ -832,7 +832,7 @@ button:disabled {
 }
 
 .add-schedule-menu { position: fixed; right: 20px; bottom: 20px; z-index: 20; }
-.add-schedule-menu .floating-add-button { position: static; width: 48px; padding: 0; }
+.add-schedule-menu .floating-add-button { position: static; width: auto; padding: 0 18px; }
 .add-schedule-popover { position: absolute; right: 0; bottom: 58px; display: grid; min-width: 180px; overflow: hidden; border: 1px solid var(--genesis-border); border-radius: 6px; background: var(--genesis-surface); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14); }
 .add-schedule-popover button { display: flex; align-items: center; gap: 8px; border: 0; border-bottom: 1px solid var(--genesis-border); background: var(--genesis-surface); padding: 12px; color: var(--genesis-text-primary); font-weight: 700; text-align: left; }
 .add-schedule-popover button:last-child { border-bottom: 0; }
