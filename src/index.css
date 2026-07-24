@@ -301,6 +301,50 @@ button:disabled {
   line-height: 1.05;
 }
 
+.dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.header-link-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--genesis-border);
+  border-radius: 6px;
+  background: var(--genesis-surface);
+  color: var(--genesis-text-primary);
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color 200ms ease,
+    color 200ms ease,
+    background 200ms ease;
+}
+
+.header-link-button:hover {
+  border-color: var(--genesis-primary);
+  background: rgba(99, 102, 241, 0.05);
+  color: var(--genesis-primary-hover);
+}
+
+@media (max-width: 720px) {
+  .header-link-button {
+    width: 38px;
+    padding: 0;
+  }
+
+  .header-link-button span {
+    display: none;
+  }
+}
+
 .shared-schedule-notice {
   margin: -8px 0 20px;
   border-left: 3px solid var(--genesis-warning);
@@ -1189,9 +1233,23 @@ button:disabled {
     flex-direction: column;
   }
 
+  .dashboard-header-actions {
+    width: 100%;
+  }
+
   .dashboard-header .secondary-button,
   .primary-button {
     width: 100%;
+  }
+
+  .dashboard-header .secondary-button {
+    width: auto;
+    margin-left: auto;
+  }
+
+  .dashboard-header .header-link-button {
+    width: 38px;
+    flex: 0 0 38px;
   }
 
   .calendar-toolbar .secondary-button {

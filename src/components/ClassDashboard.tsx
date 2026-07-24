@@ -1,4 +1,4 @@
-import { RefreshCcw } from "lucide-react";
+import { Gamepad2, MessagesSquare, RefreshCcw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { SharedScheduleErrorCode } from "../services/sharedScheduleService";
 import type { ConsumedSchoolMateTransfer } from "../services/schoolmateTransferService";
@@ -207,10 +207,34 @@ export default function ClassDashboard({
             {selectedClass.grade}학년 {selectedClass.classNo}반 ClassMap
           </h1>
         </div>
-        <button type="button" className="secondary-button" onClick={onChangeClass}>
-          <RefreshCcw size={17} aria-hidden="true" />
-          반 변경
-        </button>
+        <div className="dashboard-header-actions">
+          <a
+            className="header-link-button"
+            href="https://five-game-arcade.campus3725521.chatgpt.site/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="게임 허브"
+            title="게임 허브 열기"
+          >
+            <Gamepad2 size={17} aria-hidden="true" />
+            <span>게임 허브</span>
+          </a>
+          <a
+            className="header-link-button"
+            href="https://schoolboard.campus3725521.chatgpt.site/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="스쿨보드"
+            title="스쿨보드 열기"
+          >
+            <MessagesSquare size={17} aria-hidden="true" />
+            <span>스쿨보드</span>
+          </a>
+          <button type="button" className="secondary-button" onClick={onChangeClass}>
+            <RefreshCcw size={17} aria-hidden="true" />
+            반 변경
+          </button>
+        </div>
       </header>
 
       {sharedScheduleError ? (

@@ -131,6 +131,24 @@ describe("ClassDashboard personal CRUD and shared permissions", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("헤더에서 게임 허브와 스쿨보드를 새 탭으로 연다", () => {
+    renderDashboard();
+
+    const gameHub = screen.getByRole("link", { name: "게임 허브" });
+    const schoolBoard = screen.getByRole("link", { name: "스쿨보드" });
+
+    expect(gameHub).toHaveAttribute(
+      "href",
+      "https://five-game-arcade.campus3725521.chatgpt.site/",
+    );
+    expect(gameHub).toHaveAttribute("target", "_blank");
+    expect(schoolBoard).toHaveAttribute(
+      "href",
+      "https://schoolboard.campus3725521.chatgpt.site/",
+    );
+    expect(schoolBoard).toHaveAttribute("target", "_blank");
+  });
+
   it("개인 일정 생성·수정·삭제를 LocalStorage에 반영하고 공유 원본은 변경하지 않는다", () => {
     const sharedSnapshot = structuredClone(sharedEvent);
     vi.spyOn(window, "confirm").mockReturnValue(true);
