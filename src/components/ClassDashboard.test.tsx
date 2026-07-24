@@ -137,6 +137,8 @@ describe("ClassDashboard personal CRUD and shared permissions", () => {
     const gameHub = screen.getByRole("link", { name: "게임 허브" });
     const schoolBoard = screen.getByRole("link", { name: "스쿨보드" });
 
+    expect(gameHub).toHaveClass("game-hub-link");
+    expect(schoolBoard).toHaveClass("schoolboard-link");
     expect(gameHub).toHaveAttribute(
       "href",
       "https://five-game-arcade.campus3725521.chatgpt.site/",

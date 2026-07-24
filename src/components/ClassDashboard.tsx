@@ -209,7 +209,7 @@ export default function ClassDashboard({
         </div>
         <div className="dashboard-header-actions">
           <a
-            className="header-link-button"
+            className="header-link-button game-hub-link"
             href="https://five-game-arcade.campus3725521.chatgpt.site/"
             target="_blank"
             rel="noopener noreferrer"
@@ -220,7 +220,7 @@ export default function ClassDashboard({
             <span>게임 허브</span>
           </a>
           <a
-            className="header-link-button"
+            className="header-link-button schoolboard-link"
             href="https://schoolboard.campus3725521.chatgpt.site/"
             target="_blank"
             rel="noopener noreferrer"

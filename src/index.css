@@ -314,10 +314,8 @@ button:disabled {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  border: 1px solid var(--genesis-border);
+  border: 1px solid transparent;
   border-radius: 6px;
-  background: var(--genesis-surface);
-  color: var(--genesis-text-primary);
   padding: 9px 12px;
   font-size: 14px;
   font-weight: 700;
@@ -325,13 +323,23 @@ button:disabled {
   transition:
     border-color 200ms ease,
     color 200ms ease,
-    background 200ms ease;
+    filter 200ms ease,
+    transform 200ms ease;
+}
+
+.game-hub-link {
+  background: linear-gradient(135deg, #ffc39a 0%, #ff9caf 100%);
+  color: #402016;
+}
+
+.schoolboard-link {
+  background: #b8ed36;
+  color: #1e3a16;
 }
 
 .header-link-button:hover {
-  border-color: var(--genesis-primary);
-  background: rgba(99, 102, 241, 0.05);
-  color: var(--genesis-primary-hover);
+  filter: saturate(1.08) brightness(0.96);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 720px) {
