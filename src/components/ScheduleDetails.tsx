@@ -5,7 +5,7 @@ import type { OpinionGateway } from "../services/opinionService";
 import type { CalendarItem, PersonalSchedule } from "../types";
 import { scheduleTypeLabels } from "../types";
 import { isPersonalSchedule } from "../utils/calendarItems";
-import { formatKoreanDate } from "../utils/date";
+import { formatKoreanDateRange } from "../utils/date";
 import OpinionForm from "./OpinionForm";
 import OpinionList from "./OpinionList";
 
@@ -83,7 +83,7 @@ export default function ScheduleDetails({ item, onClose, onEditPersonal, onDelet
         <dl className="details-meta">
           <div><dt>과목</dt><dd>{item.subject || "미입력"}</dd></div>
           <div><dt>유형</dt><dd>{scheduleTypeLabels[item.type]}</dd></div>
-          <div><dt>마감일</dt><dd>{formatKoreanDate(item.dueDate)}</dd></div>
+          <div><dt>{item.startDate ? "기간" : "마감일"}</dt><dd>{formatKoreanDateRange(item.dueDate, item.startDate)}</dd></div>
         </dl>
         {item.description && <p className="details-description">{item.description}</p>}
         {personal ? <div className="schedule-card-actions">

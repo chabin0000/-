@@ -246,7 +246,7 @@ describe("administrator moderation workspace", () => {
     fireEvent.click(screen.getByRole("button", { name: "\uD655\uC778\uD558\uACE0 \uAC8C\uC2DC" }));
     await waitFor(() => expect(commands.approveSchedule).toHaveBeenCalledWith(scope, "teacher", {
       proposalId: schedule.id, classId: schedule.classId, title: "\uC218\uC815 \uC81C\uBAA9",
-      subject: schedule.subject, type: schedule.type, dueDate: schedule.dueDate, description: schedule.description,
+      subject: schedule.subject, type: schedule.type, startDate: "", dueDate: schedule.dueDate, description: schedule.description,
     }));
   });
 

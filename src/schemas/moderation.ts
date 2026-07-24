@@ -37,7 +37,7 @@ export interface ModerationResult {
   publicId?: string;
 }
 
-export const publishScheduleInputSchema = scheduleDraftSchema.extend({
+export const publishScheduleInputSchema = scheduleDraftSchema.safeExtend({
   proposalId: documentIdSchema,
   classId: classIdSchema,
 }).strict();

@@ -115,7 +115,7 @@ describe("adminService", () => {
     expect(firestoreMock.collection).toHaveBeenCalledWith(db, "classes", classId, "events");
     expect(transactions[0].get).toHaveBeenCalledWith({ kind: "doc", segments: ["scheduleProposals", "proposal-1"] });
     expect(transactions[0].set).toHaveBeenCalledWith(expect.objectContaining({ id: "event-fixed" }), {
-      classId, title: "관리자가 고친 제목", subject: "물리", description: "공개용 설명", type: "exam", dueDate: "2026-07-30",
+      classId, title: "관리자가 고친 제목", subject: "물리", description: "공개용 설명", type: "exam", startDate: null, dueDate: "2026-07-30",
       source: "approved-proposal", sourceProposalId: "proposal-1", status: "published", approvedBy: "teacher-1",
       createdAt: "SERVER_TIME", updatedAt: "SERVER_TIME",
     });

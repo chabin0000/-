@@ -57,6 +57,7 @@ const storedSharedEventSchema = z.object({
   subject: z.string().trim().max(40).optional(),
   description: z.string().trim().max(1000).optional(),
   type: scheduleTypeSchema,
+  startDate: z.string().refine(isRealIsoDate).nullable().optional(),
   dueDate: z.string().refine(isRealIsoDate),
   status: z.literal("published"),
 });
@@ -77,7 +78,8 @@ function convertSnapshotDocument(
     return null;
   }
 
-  const { title, subject, description, type, dueDate, status } = result.data;
+  const { title, subject, description, type, startDate, dueDate, status } =
+    result.data;
 
   return {
     source: "shared",
@@ -87,6 +89,7 @@ function convertSnapshotDocument(
     subject,
     description,
     type,
+    ...(startDate ? { startDate } : {}),
     dueDate,
     status,
   };

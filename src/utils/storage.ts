@@ -57,6 +57,8 @@ function isPersonalSchedule(value: unknown): value is PersonalSchedule {
     typeof candidate.title === "string" &&
     isScheduleType(candidate.type) &&
     typeof candidate.dueDate === "string" &&
+    (candidate.startDate === undefined ||
+      typeof candidate.startDate === "string") &&
     typeof candidate.createdAt === "string" &&
     candidate.source === "personal" &&
     (candidate.subject === undefined || typeof candidate.subject === "string") &&

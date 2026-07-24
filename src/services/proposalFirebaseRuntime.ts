@@ -40,6 +40,7 @@ export async function loadFirebaseProposalBatchDependencies(
         ids.push(reference.id);
         batch.set(reference, {
           ...proposal,
+          startDate: proposal.startDate || null,
           ownerUid,
           batchId,
           classId,

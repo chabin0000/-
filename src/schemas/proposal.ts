@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { scheduleTypeSchema, isRealIsoDate } from "./schedule";
+import {
+  scheduleDraftSchema,
+  scheduleTypeSchema,
+  isRealIsoDate,
+} from "./schedule";
 import type { ClassId, ProposalStatus, ScheduleType } from "../types";
 
 export interface ScheduleProposal {
@@ -12,6 +16,7 @@ export interface ScheduleProposal {
   subject: string;
   description: string;
   type: ScheduleType;
+  startDate?: string | null;
   dueDate: string;
   status: ProposalStatus;
   createdAt: Date | null;
@@ -24,14 +29,9 @@ export interface ScheduleProposal {
 
 const classIdSchema = z.string().regex(/^grade-[123]-class-[1-9]\d*$/);
 
-export const proposalDraftSchema = z
-  .object({
+export const proposalDraftSchema = scheduleDraftSchema
+  .safeExtend({
     nickname: z.string().trim().min(1, "별명을 입력해 주세요.").max(20),
-    title: z.string().trim().min(1, "제목을 입력해 주세요.").max(80),
-    subject: z.string().trim().max(40),
-    description: z.string().trim().max(1000),
-    type: scheduleTypeSchema,
-    dueDate: z.string().refine(isRealIsoDate, "유효한 날짜를 입력해 주세요."),
   })
   .strict();
 
@@ -58,6 +58,12 @@ export const storedProposalSchema = z
     subject: z.string().trim().max(40),
     description: z.string().trim().max(1000),
     type: scheduleTypeSchema,
+    startDate: z
+      .string()
+      .refine(isRealIsoDate)
+      .nullable()
+      .optional()
+      .default(null),
     dueDate: z.string().refine(isRealIsoDate),
     status: z.enum(["pending", "approved", "rejected"]),
     createdAt: firestoreDateSchema.nullable(),

@@ -20,4 +20,19 @@ describe("scheduleDraftSchema", () => {
       expect(scheduleDraftSchema.safeParse({ ...validDraft, dueDate }).success).toBe(false);
     },
   );
+
+  it("accepts a valid period and rejects a start date after the end date", () => {
+    expect(
+      scheduleDraftSchema.safeParse({
+        ...validDraft,
+        startDate: "2024-02-20",
+      }).success,
+    ).toBe(true);
+    expect(
+      scheduleDraftSchema.safeParse({
+        ...validDraft,
+        startDate: "2024-03-01",
+      }).success,
+    ).toBe(false);
+  });
 });

@@ -30,5 +30,18 @@ export const scheduleDraftSchema = z.object({
   subject: z.string().trim().max(40),
   description: z.string().trim().max(1000),
   type: scheduleTypeSchema,
+  startDate: z
+    .string()
+    .refine(
+      (value) => value === "" || isRealIsoDate(value),
+      "유효한 시작일을 입력해 주세요.",
+    )
+    .optional(),
   dueDate: z.string().refine(isRealIsoDate, "유효한 날짜를 입력해 주세요."),
-});
+}).refine(
+  (value) => !value.startDate || value.startDate <= value.dueDate,
+  {
+    path: ["startDate"],
+    message: "시작일은 종료일보다 늦을 수 없습니다.",
+  },
+);

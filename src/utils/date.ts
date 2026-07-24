@@ -71,3 +71,13 @@ export function formatKoreanDate(dateKey: string): string {
   const weekday = ["일", "월", "화", "수", "목", "금", "토"][date.getDay()];
   return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일 (${weekday})`;
 }
+
+export function formatKoreanDateRange(
+  dueDate: string,
+  startDate?: string | null,
+): string {
+  if (!startDate || startDate === dueDate) {
+    return formatKoreanDate(dueDate);
+  }
+  return `${formatKoreanDate(startDate)} - ${formatKoreanDate(dueDate)}`;
+}

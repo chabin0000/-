@@ -98,12 +98,12 @@ describe("proposal Firebase runtime adapter", () => {
     expect(firestoreMock.doc.mock.calls[0][0]).toBe(firestoreMock.doc.mock.calls[1][0]);
     expect(batch.set.mock.calls[0][0]).not.toBe(batch.set.mock.calls[1][0]);
     expect(batch.set).toHaveBeenNthCalledWith(1, firstReference, {
-      ...draft, ownerUid: "student-1", batchId: "batch-1", classId: "grade-1-class-2",
+      ...draft, startDate: null, ownerUid: "student-1", batchId: "batch-1", classId: "grade-1-class-2",
       status: "pending", reviewedAt: null, reviewedBy: null, rejectionReason: null,
       publishedEventId: null, sourceAnalysisId: null, createdAt: "server-time",
     });
     expect(batch.set).toHaveBeenNthCalledWith(2, secondReference, {
-      ...draft, title: "Math test", ownerUid: "student-1", batchId: "batch-1", classId: "grade-1-class-2",
+      ...draft, title: "Math test", startDate: null, ownerUid: "student-1", batchId: "batch-1", classId: "grade-1-class-2",
       status: "pending", reviewedAt: null, reviewedBy: null, rejectionReason: null,
       publishedEventId: null, sourceAnalysisId: null, createdAt: "server-time",
     });

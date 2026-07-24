@@ -24,6 +24,7 @@ export interface PersonalSchedule {
   subject?: string;
   description?: string;
   type: ScheduleType;
+  startDate?: string;
   dueDate: string;
   createdAt: string;
   updatedAt?: string;
@@ -37,6 +38,7 @@ export interface SharedEvent {
   subject?: string;
   description?: string;
   type: ScheduleType;
+  startDate?: string;
   dueDate: string;
   status: "published";
 }
@@ -48,6 +50,7 @@ export interface ScheduleDraft {
   subject: string;
   description: string;
   type: ScheduleType;
+  startDate?: string;
   dueDate: string;
 }
 

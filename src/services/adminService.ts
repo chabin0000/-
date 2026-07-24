@@ -218,6 +218,7 @@ export async function approveSchedule(
         subject: command.subject,
         description: command.description,
         type: command.type,
+        startDate: command.startDate || null,
         dueDate: command.dueDate,
         source: "approved-proposal",
         sourceProposalId: command.proposalId,

@@ -21,6 +21,7 @@ const emptyForm = {
   subject: "",
   description: "",
   type: "" as ScheduleType | "",
+  startDate: "",
   dueDate: "",
 };
 
@@ -42,6 +43,7 @@ export default function ScheduleModal({
             subject: initialValue.subject ?? "",
             description: initialValue.description ?? "",
             type: initialValue.type,
+            startDate: initialValue.startDate ?? "",
             dueDate: initialValue.dueDate,
           }
         : { ...emptyForm, dueDate: defaultDate },
@@ -131,14 +133,28 @@ export default function ScheduleModal({
             </select>
           </label>
 
+          <div className="date-range-fields">
           <label className="field-label">
-            마감일
+            시작일 (선택)
             <input
               type="date"
+              value={form.startDate}
+              max={form.dueDate || undefined}
+              onChange={(event) => updateField("startDate", event.target.value)}
+            />
+          </label>
+
+          <label className="field-label">
+            종료일
+            <input
+              type="date"
+              aria-label="마감일"
               value={form.dueDate}
+              min={form.startDate || undefined}
               onChange={(event) => updateField("dueDate", event.target.value)}
             />
           </label>
+          </div>
 
           <label className="field-label">
             상세 내용

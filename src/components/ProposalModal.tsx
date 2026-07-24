@@ -12,7 +12,7 @@ type ProposalModalProps = {
   onSubmitted?: () => void;
 };
 
-const emptySchedule = { title: "", subject: "", description: "", type: "" as ScheduleType | "", dueDate: "" };
+const emptySchedule = { title: "", subject: "", description: "", type: "" as ScheduleType | "", startDate: "", dueDate: "" };
 
 function classLabel(classId: ClassId): string {
   const match = /^grade-(\d)-class-(\d+)$/.exec(classId);
@@ -80,7 +80,10 @@ export default function ProposalModal({ classId, onCancel, submitBatch, onSubmit
     <label className="field-label">제목<input value={schedule.title} onChange={(event) => update("title", event.target.value)} maxLength={80} /></label>
     <label className="field-label">과목<input value={schedule.subject} onChange={(event) => update("subject", event.target.value)} maxLength={40} /></label>
     <label className="field-label">유형<select value={schedule.type} onChange={(event) => update("type", event.target.value)}><option value="">유형 선택</option>{SCHEDULE_TYPES.map((type) => <option key={type} value={type}>{scheduleTypeLabels[type]}</option>)}</select></label>
-    <label className="field-label">마감일<input type="date" value={schedule.dueDate} onChange={(event) => update("dueDate", event.target.value)} /></label>
+    <div className="date-range-fields">
+      <label className="field-label">시작일 (선택)<input type="date" value={schedule.startDate} max={schedule.dueDate || undefined} onChange={(event) => update("startDate", event.target.value)} /></label>
+      <label className="field-label">종료일<input type="date" aria-label="마감일" value={schedule.dueDate} min={schedule.startDate || undefined} onChange={(event) => update("dueDate", event.target.value)} /></label>
+    </div>
     <label className="field-label">설명<textarea value={schedule.description} onChange={(event) => update("description", event.target.value)} maxLength={1000} rows={3} /></label>
     <input className="honeypot" name="website" value={website} onChange={(event) => setWebsite(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" />
     {error && <p className="form-error" role="alert">{error}</p>}{success && <p className="proposal-success" role="status">{success}</p>}

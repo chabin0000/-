@@ -509,6 +509,16 @@ button:disabled {
   display: contents;
 }
 
+.calendar-week {
+  --calendar-lanes: 0;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  position: relative;
+  gap: 1px;
+  background: var(--genesis-border);
+}
+
 .weekday-cell {
   min-height: 36px;
   display: grid;
@@ -521,7 +531,7 @@ button:disabled {
 
 .date-cell {
   display: flex;
-  height: 96px;
+  height: max(96px, calc(68px + var(--calendar-lanes) * 30px));
   min-width: 0;
   flex-direction: column;
   align-items: stretch;
@@ -586,13 +596,6 @@ button:disabled {
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 700;
-}
-
-.date-events {
-  display: grid;
-  grid-auto-rows: 26px;
-  gap: 4px;
-  min-width: 0;
 }
 
 .event-pill {
@@ -880,6 +883,36 @@ button:disabled {
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
 }
 
+.calendar-range {
+  z-index: 2;
+  grid-row: 1;
+  align-self: start;
+  width: auto;
+  margin: calc(38px + var(--event-lane) * 30px) 1px 0;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.42) inset;
+}
+
+.calendar-range.continues-before {
+  margin-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.calendar-range.continues-after {
+  margin-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.calendar-more-count {
+  z-index: 2;
+  grid-row: 1;
+  align-self: start;
+  margin: calc(40px + var(--calendar-lanes) * 30px) 5px 0;
+  pointer-events: none;
+}
+
 .image-analysis-modal { width: min(760px, calc(100vw - 28px)); max-height: min(860px, calc(100vh - 28px)); overflow: auto; }
 .image-dropzone { width: 100%; min-height: 150px; display: grid; place-content: center; gap: 8px; border: 1px dashed var(--line-strong); background: var(--surface-muted); color: var(--ink); cursor: pointer; text-align: center; }
 .image-dropzone span { color: var(--ink-muted); font-size: 13px; }
@@ -1076,7 +1109,7 @@ button:disabled {
   }
 
   .date-cell {
-    height: 126px;
+    height: max(126px, calc(68px + var(--calendar-lanes) * 30px));
   }
 
   .schedule-card {
@@ -1119,7 +1152,7 @@ button:disabled {
 
 @container calendar (max-width: 700px) {
   .date-cell {
-    height: 96px;
+    height: max(96px, calc(68px + var(--calendar-lanes) * 30px));
     padding: 6px 1px;
   }
 
@@ -1183,4 +1216,17 @@ button:disabled {
 @media (max-width: 640px) {
   .schoolmate-import-item { grid-template-columns: 1fr; }
   .schoolmate-import-item > strong, .schoolmate-import-item .import-wide { grid-column: auto; }
+}
+
+.date-range-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .date-range-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
